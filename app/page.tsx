@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   MessageCircle,
-  Coffee,
   Wrench,
   Github,
   ArrowRight,
@@ -24,7 +23,7 @@ const DOWNLOAD_URL = 'https://downloads.gamenative.app/releases/1.4.2/gamenative
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.gamenative'
 const GITHUB_URL = 'https://github.com/utkarshdalal/GameNative'
 const DISCORD_URL = 'https://discord.gg/2hKv4VfZfE'
-const KOFI_URL = 'https://ko-fi.com/gamenative'
+const JOIN_URL = '/join/'
 const X_URL = 'https://x.com/GameNativeApp'
 const LINKEDIN_URL = 'https://www.linkedin.com/company/gamenative'
 const CONTACT_EMAIL = 'utkarsh@gamenative.app'
@@ -829,13 +828,11 @@ export default function GameNativePage() {
               </span>
             </a>
             <a
-              href={KOFI_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={JOIN_URL}
               className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-4 pr-1.5 shadow-lg shadow-black/20 backdrop-blur transition-all hover:border-white/30 hover:bg-white/[0.1] hover:shadow-orange-500/20"
             >
-              <Coffee className="h-4 w-4 text-orange-300" />
-              <span className="text-sm font-medium text-gray-100">Support on Ko-fi</span>
+              <Star className="h-4 w-4 text-orange-300" />
+              <span className="text-sm font-medium text-gray-100">Become a member</span>
               <span className="flex items-center rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-2.5 py-1 text-white shadow-sm">
                 <Heart className="h-3 w-3 fill-current" />
               </span>
@@ -1065,12 +1062,10 @@ export default function GameNativePage() {
                   <Mail className="h-4 w-4" /> Contact
                 </a>
                 <a
-                  href={KOFI_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={JOIN_URL}
                   className="inline-flex items-center gap-2 text-orange-300 transition-colors hover:text-orange-200"
                 >
-                  <Coffee className="h-4 w-4" /> Support on Ko-fi
+                  <Star className="h-4 w-4" /> Become a member
                 </a>
               </div>
             </div>
