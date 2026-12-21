@@ -12,14 +12,18 @@ const APP_URL = `intent://membership#Intent;scheme=gamenative;S.browser_fallback
 
 type View = 'pending' | 'android' | 'missing' | 'other'
 
+const isAndroid = () => /android/i.test(navigator.userAgent)
+
 export function OpenApp() {
   const [view, setView] = useState<View>('pending')
+  const [android, setAndroid] = useState(false)
 
   useEffect(() => {
     const missing = new URLSearchParams(window.location.search).get(MISSING_PARAM) === MISSING_VALUE
+    setAndroid(isAndroid())
     if (missing) {
       setView('missing')
-    } else if (/android/i.test(navigator.userAgent)) {
+    } else if (isAndroid()) {
       setView('android')
       window.location.href = APP_URL
     } else {
@@ -31,7 +35,13 @@ export function OpenApp() {
 
   return (
     <div className="space-y-6">
-      {view === 'android' && (
+      {view === 'missing' && (
+        <p className="text-gray-300">
+          GameNative did not open. Install or update the app, then try again.
+        </p>
+      )}
+
+      {android && (
         <Button
           asChild
           size="lg"
@@ -39,12 +49,6 @@ export function OpenApp() {
         >
           <a href={APP_URL}>Open GameNative</a>
         </Button>
-      )}
-
-      {view === 'missing' && (
-        <p className="text-gray-300">
-          GameNative did not open. Install or update the app, then open this page again.
-        </p>
       )}
 
       {view === 'other' && (
